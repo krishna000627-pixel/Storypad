@@ -68,7 +68,7 @@ class AppearanceViewModel extends ChangeNotifier with DisposeAwareMixin {
             builder: (context) => const ColorSeedTile(),
             resetKey: .colorSeed,
           ),
-          if (kStoryPad) const AppearanceItem(builder: _buildAppIconTile),
+          if (kStoryPad || kCommunity) const AppearanceItem(builder: _buildAppIconTile),
         ],
       ),
       AppearanceSection(

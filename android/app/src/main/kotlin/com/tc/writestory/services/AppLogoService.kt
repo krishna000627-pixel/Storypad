@@ -17,7 +17,7 @@ object AppLogoService {
           PackageManager.GET_ACTIVITIES or PackageManager.GET_DISABLED_COMPONENTS
       )
       
-      val mainActivityName = "$packageName.MainActivity"
+      val mainActivityName = "com.tc.writestory.MainActivity"
       val mainActivityComponent = ComponentName(packageName, mainActivityName)
       
       // Restrict to activity-alias entries that explicitly target MainActivity.

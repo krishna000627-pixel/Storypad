@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    name: Build StoryPad Community Release APK
+    name: Build StoryPad Community Release APK (arm64)
     runs-on: ubuntu-latest
 
     steps:
@@ -51,15 +51,12 @@ jobs:
       - name: Prepare community dart-defines fallback
         run: |
           mkdir -p bin/.tmp/private_keys/dart_defines
-          echo '{}' > bin/.tmp/private_keys/dart_defines/community.json
+          echo '{"APP_NAME":"StoryPad"}' > bin/.tmp/private_keys/dart_defines/community.json
 
       - name: Get Flutter dependencies
         run: flutter pub get
 
-      - name: Run code generation
-        run: dart run build_runner build --delete-conflicting-outputs
-
-      - name: Build signed release APK
+      - name: Build signed arm64 release APK
         env:
           KEYSTORE_PATH: ${{ github.workspace }}/android/app/release.keystore
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -69,6 +66,9 @@ jobs:
           flutter build apk --release \
             --flavor community \
             --target=lib/main_community.dart \
+            --target-platform android-arm64 \
+            --obfuscate \
+            --split-debug-info=build/app/outputs/symbols \
             --dart-define-from-file=bin/.tmp/private_keys/dart_defines/community.json
 
       - name: Prepare release asset
@@ -79,6 +79,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: StoryPad v1 (build-${{ github.run_number }})
+          name: StoryPad v3 (build-${{ github.run_number }})
           body_path: whatsnew.txt
           files: StoryPad-release.apk
