@@ -58,8 +58,8 @@ android {
 
         minSdk = 26
         targetSdk = flutter.targetSdkVersion
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
 
         // --dart-define-from-file=configs/example.json
         resValue("string", "app_name", dartDefines["APP_NAME"] ?: "StoryPad")
@@ -119,7 +119,7 @@ android {
             dimension = "app"
             applicationId = "com.tc.writestory.community"
             namespace = "com.tc.writestory.community"
-            manifestPlaceholders["appLogo"] = "ic_launcher"
+            manifestPlaceholders["appLogo"] = "storypad_logo_2_0"
             manifestPlaceholders["dropboxCallbackScheme"] = "storypadcommunity"
         }
     }
