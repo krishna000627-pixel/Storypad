@@ -58,8 +58,8 @@ android {
 
         minSdk = 26
         targetSdk = flutter.targetSdkVersion
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.0.3"
 
         // --dart-define-from-file=configs/example.json
         resValue("string", "app_name", dartDefines["APP_NAME"] ?: "StoryPad")

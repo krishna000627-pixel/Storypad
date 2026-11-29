@@ -15,3 +15,6 @@
 -keep class com.ryanheise.audioservice.** { *; }
 -keep class com.dexterous.flutterlocalnotifications.** { *; }
 -dontwarn com.google.errorprone.annotations.**
+
+# Flutter optional Play Core deferred-component references
+-dontwarn com.google.android.play.core.**
